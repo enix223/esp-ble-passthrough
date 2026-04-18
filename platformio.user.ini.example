@@ -1,0 +1,18 @@
+; Copy this file to platformio.user.ini and adjust values as needed.
+; platformio.user.ini is ignored by git.
+; UUID fields accept full 128-bit UUID, 16-bit short form (e.g. "1000"),
+; or 16-bit hex form (e.g. "0x1000").
+; If APP_CFG_BLE_WRITE_CHAR_UUID == APP_CFG_BLE_NOTIFY_CHAR_UUID,
+; one characteristic with both WRITE and NOTIFY properties is used.
+; APP_CFG_BLE_MTU sets the preferred local MTU (minimum 23).
+
+[env:esp32dev]
+build_flags =
+  -D APP_CFG_UART_BAUD=115200
+  -D APP_CFG_UART_RX_PIN=16
+  -D APP_CFG_UART_TX_PIN=17
+  -D APP_CFG_BLE_DEVICE_NAME=\"My-BLE-UART-Bridge\"
+  -D APP_CFG_BLE_SERVICE_UUID=\"6E400001-B5A3-F393-E0A9-E50E24DCCA9E\"
+  -D APP_CFG_BLE_WRITE_CHAR_UUID=\"6E400002-B5A3-F393-E0A9-E50E24DCCA9E\"
+  -D APP_CFG_BLE_NOTIFY_CHAR_UUID=\"6E400003-B5A3-F393-E0A9-E50E24DCCA9E\"
+  -D APP_CFG_BLE_MTU=247
